@@ -44,7 +44,7 @@ A future provider/backend is optional and should only be added if device TTS can
 Requirements: Node.js + npm, plus an Android device/emulator or supported iOS environment.
 
 ```bash
-npm install
+npm ci
 npm start
 npm test
 ```
