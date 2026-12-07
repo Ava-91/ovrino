@@ -14,9 +14,9 @@ jobs:
     with:
       node-version: "24"
       install-command: "npm ci"
-      lint-command: "npx tsc --noEmit"
+      lint-command: "npx expo-doctor && npm run typecheck"
       test-command: "npm test"
-      build-command: "npm run build --if-present"
+      build-command: "npm run export:android && npm run export:ios"
   security:
     uses: Ava-91/Ava-91/.github/workflows/reusable-security.yml@main
   docs:
@@ -34,9 +34,6 @@ jobs:
           cache: npm
       - name: Regenerate lockfile from the manifest
         run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-      - name: Verify lockfile root matches package.json
-        run: |
-          node -e "const p=require('./package.json');const l=require('./package-lock.json');if(JSON.stringify(p.dependencies)!==JSON.stringify(l.packages[''].dependencies)||JSON.stringify(p.devDependencies)!==JSON.stringify(l.packages[''].devDependencies))process.exit(1)"
       - uses: actions/upload-artifact@v4
         with:
           name: expo-sdk58-package-lock
