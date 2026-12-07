@@ -1,9 +1,12 @@
+import { isAuthorizedBearer } from '../server/auth';
 import { HttpSpeechProvider } from '../server/providers/http-provider';
 import { SpeechValidationError, validateSpeechRequest } from '../server/validation';
 import type { SpeechResponse } from '../server/types';
 
 const providerEndpoint = process.env.TTS_PROVIDER_ENDPOINT;
 const providerApiKey = process.env.TTS_PROVIDER_API_KEY;
+const accessToken = process.env.TTS_API_ACCESS_TOKEN;
+const MAX_REQUEST_BODY_BYTES = 16 * 1024;
 
 function json(status: number, body: unknown, headers: Record<string, string> = {}) {
   return new Response(JSON.stringify(body), {
@@ -26,13 +29,26 @@ export default async function handler(request: Request): Promise<Response> {
     return json(415, { error: 'Content-Type must be application/json.' });
   }
 
-  if (!providerEndpoint || !providerApiKey) {
+  if (!providerEndpoint || !providerApiKey || !accessToken) {
     return json(503, { error: 'Speech service is not configured.' });
+  }
+
+  if (!isAuthorizedBearer(request.headers.get('authorization'), accessToken)) {
+    return json(401, { error: 'Unauthorized.' }, { 'WWW-Authenticate': 'Bearer' });
+  }
+
+  const contentLength = Number(request.headers.get('content-length'));
+  if (Number.isFinite(contentLength) && contentLength > MAX_REQUEST_BODY_BYTES) {
+    return json(413, { error: 'Request body is too large.' });
   }
 
   let body: unknown;
   try {
-    body = await request.json();
+    const rawBody = await request.text();
+    if (new TextEncoder().encode(rawBody).byteLength > MAX_REQUEST_BODY_BYTES) {
+      return json(413, { error: 'Request body is too large.' });
+    }
+    body = JSON.parse(rawBody);
   } catch {
     return json(400, { error: 'Request body must contain valid JSON.' });
   }

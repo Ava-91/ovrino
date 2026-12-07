@@ -3,7 +3,7 @@ import * as Clipboard from 'expo-clipboard';
 import { DeviceTtsProvider } from '../services/device-tts';
 import type { VoiceProfile } from '../services/tts';
 import { languageMatches, type VoiceOption } from '../services/native-voices';
-import { VOICE_PRESETS, type VoicePreset } from '../data/voice-presets';
+import type { VoicePreset } from '../data/voice-presets';
 import { detectTextLanguage, estimatedSpeechSeconds, normalizeSpeechText } from '../services/text-utils';
 import { clearHistory, deleteHistoryItem, readHistory, saveHistoryItem, type SpeechHistoryItem } from '../services/history';
 import { clearHistoryFavorites, readFavorites, setFavorite, type FavoriteState } from '../services/favorites';
