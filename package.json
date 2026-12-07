@@ -5,20 +5,20 @@
   "dependencies": {
     "@expo-google-fonts/vazirmatn": "^0.4.1",
     "@expo-google-fonts/young-serif": "^0.4.0",
-    "expo": "^58.0.21",
-    "expo-font": "~58.0.11",
-    "expo-speech": "~58.0.3",
-    "expo-status-bar": "~3.0.9",
+    "expo": "~58.1.1",
+    "expo-font": "~58.0.12",
+    "expo-speech": "~58.0.4",
+    "expo-status-bar": "~58.0.5",
     "lucide-react-native": "^1.37.0",
-    "react": "19.1.0",
-    "react-native": "0.81.5",
-    "react-native-svg": "~15.16.0",
-    "expo-clipboard": "~8.0.8",
-    "expo-file-system": "~19.0.24"
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-svg": "15.16.0",
+    "expo-clipboard": "~58.0.4",
+    "expo-file-system": "~58.0.16"
   },
   "devDependencies": {
-    "@types/react": "~19.1.10",
-    "typescript": "~5.9.2",
+    "@types/react": "~19.3.0",
+    "typescript": "~6.0.3",
     "vitest": "^3.2.4"
   },
   "scripts": {
@@ -26,7 +26,17 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "test": "vitest run"
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "export:android": "expo export --platform android",
+    "export:ios": "expo export --platform ios"
   },
-  "private": true
+  "private": true,
+  "overrides": {
+    "brace-expansion@^1.1.0": "^1.1.20",
+    "cross-spawn@^7.0.0": "^7.1.1",
+    "shell-quote": "^1.11.0",
+    "ws@^7.5.10": "^7.5.14",
+    "ws@^8.12.0": "^8.23.0"
+  }
 }
