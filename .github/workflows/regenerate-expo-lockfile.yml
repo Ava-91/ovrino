@@ -1,0 +1,32 @@
+name: Regenerate Expo SDK lockfile
+
+on:
+  pull_request:
+    paths:
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/regenerate-expo-lockfile.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: npm
+      - name: Regenerate lockfile from the manifest
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Verify lockfile root matches package.json
+        run: |
+          node -e "const p=require('./package.json');const l=require('./package-lock.json');if(JSON.stringify(p.dependencies)!==JSON.stringify(l.packages[''].dependencies)||JSON.stringify(p.devDependencies)!==JSON.stringify(l.packages[''].devDependencies))process.exit(1)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: expo-sdk54-package-lock
+          path: package-lock.json
+          if-no-files-found: error
+          retention-days: 2
