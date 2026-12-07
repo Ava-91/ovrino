@@ -15,7 +15,7 @@ The MVP uses the device's native TTS engine through expo-speech. There is no API
 ## Tech stack
 
 - React Native
-- Expo SDK 54
+- Expo SDK 58
 - TypeScript
 - expo-speech
 - Vazirmatn + Young Serif
@@ -41,10 +41,10 @@ A future provider/backend is optional and should only be added if device TTS can
 
 ## Development
 
-Requirements: Node.js + npm, plus an Android device/emulator or supported iOS environment.
+Requirements: Node.js 24 + npm, plus an Android device/emulator or supported iOS environment. Use `npm ci` to install the exact lockfile-resolved dependency tree.
 
 ```bash
-npm install
+npm ci
 npm start
 npm test
 ```

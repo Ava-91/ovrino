@@ -8,6 +8,14 @@ const providerApiKey = process.env.TTS_PROVIDER_API_KEY;
 const accessToken = process.env.TTS_API_ACCESS_TOKEN;
 const MAX_REQUEST_BODY_BYTES = 16 * 1024;
 
+function isSecureProviderEndpoint(value: string): boolean {
+  try {
+    return new URL(value).protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
 function json(status: number, body: unknown, headers: Record<string, string> = {}) {
   return new Response(JSON.stringify(body), {
     status,
@@ -29,7 +37,7 @@ export default async function handler(request: Request): Promise<Response> {
     return json(415, { error: 'Content-Type must be application/json.' });
   }
 
-  if (!providerEndpoint || !providerApiKey || !accessToken) {
+  if (!providerEndpoint || !providerApiKey || !accessToken || !isSecureProviderEndpoint(providerEndpoint)) {
     return json(503, { error: 'Speech service is not configured.' });
   }
 

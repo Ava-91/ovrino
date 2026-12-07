@@ -158,6 +158,15 @@ export function useOvrinoController() {
     void ttsProvider.stop().then(() => speakReadingSentence(readingIndex, token));
   };
 
+  const selectReadingSentence = (index: number) => {
+    if (index < 0 || index >= readingSentences.length) return;
+    speechSession.cancel();
+    setReadingIndex(index);
+    setReadingActive(false);
+    setGenerationState('idle');
+    void ttsProvider.stop();
+  };
+
   const stopReading = async () => {
     speechSession.cancel();
     setReadingActive(false);
@@ -290,11 +299,11 @@ export function useOvrinoController() {
   return {
     text, setText, voices, voicesLoading, voiceLoadError, reloadVoices, loadPersistedState,
     selectedVoiceId, setSelectedVoiceId, pickerVisible, setPickerVisible,
-    generationState, setGenerationState, hasGenerated, rate, pitch, readingRate, setReadingRate,
+    generationState, setGenerationState, hasGenerated, rate, pitch, setRate, setPitch, readingRate, setReadingRate,
     history, favorites, limitMessage, readingIndex, readingActive, speechSession, selectedVoice,
     suggestedVoice, readingSentences, readingParagraphs, currentParagraph, canGenerate,
     wordCountLocal, estimatedMinutes, isSpeaking, startReading, repeatReading, stopReading,
-    moveReading, moveParagraph, stopSpeech, previewVoice, pasteFromClipboard, handleGenerate,
+    moveReading, moveParagraph, stopSpeech, previewVoice, pasteFromClipboard, handleGenerate, selectReadingSentence,
     applyPreset, restoreHistory, removeHistory, removeAllHistory, toggleVoiceFavorite,
     toggleHistoryFavorite, setLimitMessage, reserveUsage,
   };
