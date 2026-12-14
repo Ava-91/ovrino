@@ -59,14 +59,14 @@ describe('estimatedSpeechSeconds', () => {
 
 describe('reading and long-text edge cases', () => {
   it('keeps paragraph boundaries when splitting sentences', () => {
-    expect(splitIntoSentences('First sentence.\\n\\nSecond sentence!')).toEqual([
+    expect(splitIntoSentences('First sentence.\n\nSecond sentence!')).toEqual([
       'First sentence.',
       'Second sentence!',
     ]);
   });
 
   it('does not create empty chunks for blank input', () => {
-    expect(chunkSpeechText('  \\n\\n  ')).toEqual([]);
+    expect(chunkSpeechText('  \n\n  ')).toEqual([]);
   });
 
   it('splits a very long sentence into bounded chunks without losing text', () => {
