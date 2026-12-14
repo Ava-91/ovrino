@@ -1,6 +1,6 @@
 import { BookOpen, ChevronLeft, ChevronRight, Square } from 'lucide-react-native';
-import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
-import { useEffect, useRef } from 'react';
+import { AccessibilityInfo, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
 
 type Props = {
   sentences: string[];
@@ -21,14 +21,27 @@ type Props = {
 };
 
 export function ReadingMode({ sentences, currentIndex, active, onStart, onStop, onPrevious, onNext, onSelectSentence, paragraphIndex, paragraphCount, onPreviousParagraph, onNextParagraph, onRepeat, readingRate, onReadingRateChange }: Props) {
-  if (!sentences.length) return null;
   const listRef = useRef<FlatList<string>>(null);
-  useEffect(() => { if (currentIndex >= 0 && currentIndex < sentences.length) listRef.current?.scrollToIndex({ index: currentIndex, animated: true, viewPosition: 0.35 }); }, [currentIndex, sentences.length]);
+  const [reduceMotionEnabled, setReduceMotionEnabled] = useState(false);
+  useEffect(() => {
+    let mounted = true;
+    void AccessibilityInfo.isReduceMotionEnabled()
+      .then((enabled) => { if (mounted) setReduceMotionEnabled(enabled); })
+      .catch(() => undefined);
+    const subscription = AccessibilityInfo.addEventListener('reduceMotionChanged', setReduceMotionEnabled);
+    return () => { mounted = false; subscription.remove(); };
+  }, []);
+  useEffect(() => {
+    if (currentIndex >= 0 && currentIndex < sentences.length) {
+      listRef.current?.scrollToIndex({ index: currentIndex, animated: !reduceMotionEnabled, viewPosition: 0.35 });
+    }
+  }, [currentIndex, reduceMotionEnabled, sentences.length]);
+  if (!sentences.length) return null;
   const current = sentences[currentIndex] ?? sentences[0];
 
   return <View style={styles.card}>
     <View style={styles.header}><View style={styles.titleRow}><BookOpen size={15} color="#A9B3FF" /><Text style={styles.title}>READING MODE</Text></View><Text style={styles.count}>Sentence {currentIndex + 1}/{sentences.length}</Text></View>
-<FlatList ref={listRef} data={sentences} keyExtractor={(sentence, index) => `${index}-${sentence}`} style={styles.sentenceList} nestedScrollEnabled onScrollToIndexFailed={({ index }) => setTimeout(() => listRef.current?.scrollToIndex({ index, animated: true, viewPosition: 0.35 }), 50)} renderItem={({ item: sentence, index }) => <Pressable accessibilityRole="button" accessibilityState={{ selected: index === currentIndex }} onPress={() => onSelectSentence(index)} style={[styles.sentence, index === currentIndex && styles.sentenceSelected]}><Text style={[styles.sentenceText, index === currentIndex && styles.sentenceTextSelected]}>{sentence}</Text></Pressable>} />
+<FlatList ref={listRef} data={sentences} keyExtractor={(sentence, index) => `${index}-${sentence}`} style={styles.sentenceList} nestedScrollEnabled onScrollToIndexFailed={({ index }) => setTimeout(() => listRef.current?.scrollToIndex({ index, animated: !reduceMotionEnabled, viewPosition: 0.35 }), 50)} renderItem={({ item: sentence, index }) => <Pressable accessibilityRole="button" accessibilityState={{ selected: index === currentIndex }} onPress={() => onSelectSentence(index)} style={[styles.sentence, index === currentIndex && styles.sentenceSelected]}><Text style={[styles.sentenceText, index === currentIndex && styles.sentenceTextSelected]}>{sentence}</Text></Pressable>} />
     <View style={styles.paragraphRow}><Pressable accessibilityRole="button" accessibilityLabel="Previous paragraph" accessibilityState={{ disabled: paragraphIndex === 0 }} disabled={paragraphIndex === 0} onPress={onPreviousParagraph} style={styles.paragraphButton}><ChevronLeft size={15} color="#A9B3FF" /></Pressable><Text style={styles.paragraphLabel}>Paragraph {paragraphIndex + 1}/{paragraphCount}</Text><Pressable accessibilityRole="button" accessibilityLabel="Next paragraph" accessibilityState={{ disabled: paragraphIndex >= paragraphCount - 1 }} disabled={paragraphIndex >= paragraphCount - 1} onPress={onNextParagraph} style={styles.paragraphButton}><ChevronRight size={15} color="#A9B3FF" /></Pressable></View>
     <View style={styles.rateRow}><Text style={styles.rateLabel}>Reading speed</Text>{[0.75, 1, 1.25].map((value) => <Pressable key={value} accessibilityRole="button" accessibilityState={{ selected: readingRate === value }} onPress={() => onReadingRateChange(value)} style={[styles.rateButton, readingRate === value && styles.rateButtonActive]}><Text style={[styles.rateText, readingRate === value && styles.rateTextActive]}>{value}×</Text></Pressable>)}</View>
     <Text style={styles.currentLabel}>Selected sentence {currentIndex + 1}</Text>
