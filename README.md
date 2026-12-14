@@ -15,7 +15,7 @@ The MVP uses the device's native TTS engine through expo-speech. There is no API
 ## Tech stack
 
 - React Native
-- Expo SDK 54
+- Expo SDK 58
 - TypeScript
 - expo-speech
 - Vazirmatn + Young Serif
@@ -44,10 +44,22 @@ A future provider/backend is optional and should only be added if device TTS can
 Requirements: Node.js + npm, plus an Android device/emulator or supported iOS environment.
 
 ```bash
-npm install
+npm ci
 npm start
-npm test
+npm run check
 ```
+
+### Production builds
+
+EAS Build profiles are defined in `eas.json`:
+
+```bash
+npx eas-cli build --profile preview --platform android
+npx eas-cli build --profile production --platform android
+npx eas-cli build --profile production --platform ios
+```
+
+The iOS build can be prepared in EAS without owning an iPhone, but runtime behavior still needs testing on an iOS simulator or physical device. Android and iOS device testing remain part of release QA.
 
 ## Roadmap
 
