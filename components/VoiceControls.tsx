@@ -16,8 +16,8 @@ function Stepper({ label, value, suffix, onDecrease, onIncrease, min, max }: { l
     <View style={styles.row}>
       <View style={styles.rowInfo}><Text style={styles.label}>{label}</Text><Text style={styles.value}>{value.toFixed(2)}{suffix ?? ''}</Text></View>
       <View style={styles.stepper}>
-        <Pressable accessibilityLabel={`Decrease ${label}`} accessibilityState={{ disabled: value <= min }} disabled={value <= min} onPress={onDecrease} style={styles.stepButton}><Minus size={15} color="#F4F6FA" strokeWidth={2} /></Pressable>
-        <Pressable accessibilityLabel={`Increase ${label}`} accessibilityState={{ disabled: value >= max }} disabled={value >= max} onPress={onIncrease} style={styles.stepButton}><Plus size={15} color="#F4F6FA" strokeWidth={2} /></Pressable>
+        <Pressable accessibilityRole="button" accessibilityLabel={`Decrease ${label}`} accessibilityState={{ disabled: value <= min }} disabled={value <= min} onPress={onDecrease} style={styles.stepButton}><Minus size={15} color="#F4F6FA" strokeWidth={2} /></Pressable>
+        <Pressable accessibilityRole="button" accessibilityLabel={`Increase ${label}`} accessibilityState={{ disabled: value >= max }} disabled={value >= max} onPress={onIncrease} style={styles.stepButton}><Plus size={15} color="#F4F6FA" strokeWidth={2} /></Pressable>
       </View>
     </View>
   );
