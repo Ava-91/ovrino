@@ -8,7 +8,8 @@
     "icon": "./assets/icon.png",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.ava91.ovrino"
+      "bundleIdentifier": "com.ava91.ovrino",
+      "buildNumber": "1"
     },
     "android": {
       "package": "com.ava91.ovrino",
@@ -18,7 +19,8 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "versionCode": 1
     },
     "web": {
       "favicon": "./assets/favicon.png"
