@@ -56,3 +56,29 @@ describe('estimatedSpeechSeconds', () => {
   it('estimates from normalized word count and rate', () => expect(estimatedSpeechSeconds('one two three', 1)).toBe(1));
   it('gets shorter as speech rate increases', () => expect(estimatedSpeechSeconds('one '.repeat(150), 2)).toBe(30));
 });
+
+describe('reading and long-text edge cases', () => {
+  it('keeps paragraph boundaries when splitting sentences', () => {
+    expect(splitIntoSentences('First sentence.\\n\\nSecond sentence!')).toEqual([
+      'First sentence.',
+      'Second sentence!',
+    ]);
+  });
+
+  it('does not create empty chunks for blank input', () => {
+    expect(chunkSpeechText('  \\n\\n  ')).toEqual([]);
+  });
+
+  it('splits a very long sentence into bounded chunks without losing text', () => {
+    const sentence = 'A long sentence with several words that needs multiple chunks.';
+    const chunks = chunkSpeechText(sentence, 18);
+    expect(chunks.length).toBeGreaterThan(1);
+    expect(chunks.every((chunk) => chunk.length <= 18)).toBe(true);
+    expect(chunks.join(' ')).toBe(sentence);
+  });
+
+  it('handles a single word longer than the chunk limit', () => {
+    const chunks = chunkSpeechText('extraordinary', 5);
+    expect(chunks).toEqual(['extra', 'ordin', 'ary']);
+  });
+});
