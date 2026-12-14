@@ -14,7 +14,7 @@
     "react-native": "0.81.5",
     "react-native-svg": "~15.16.0",
     "expo-clipboard": "~8.0.8",
-    "expo-file-system": "~19.0.24"
+    "expo-file-system": "~59.0.0"
   },
   "devDependencies": {
     "@types/react": "~19.1.10",
