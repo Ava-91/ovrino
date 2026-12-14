@@ -9,4 +9,4 @@ export function FavoriteButton({ active, onPress, label = 'Favorite' }: Props) {
   </Pressable>;
 }
 
-const styles = StyleSheet.create({ button: { alignItems: 'center', justifyContent: 'center', minHeight: 40, minWidth: 40 } });
+const styles = StyleSheet.create({ button: { alignItems: 'center', justifyContent: 'center', minHeight: 44, minWidth: 44 } });
